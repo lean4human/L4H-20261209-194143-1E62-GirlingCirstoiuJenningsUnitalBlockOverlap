@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194143-1E62-GirlingCirstoiuJenningsUnitalBlockOverlap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(d\\ge 1\\) and let \\(\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)\\) be completely positive, trace-preserving complex-linear maps. Choose any common Hilbert–Schmidt orthonormal operator basis \\(X_0,\\ldots,X_{d^2-1}\\) with \\(X_0=I_d/\\sqrt d\\). For \\(\\mathcal E\\in\\{\\Phi,\\Psi\\}\\), let \\(T_{\\mathcal E}\\) be its Liouville unital block, with entries\n\\[\n(T_{\\mathcal E})_{ij}=\\operatorname{tr}\\!\\bigl(X_i^\\dagger\\mathcal E(X_j)\\bigr),\n\\qquad 1\\le i,j\\le d^2-1.\n\\]\nFor every such dimension, pair of channels and common basis, does the Hilbert–Schmidt overlap satisfy\n\\[\n\\operatorname{Re}\\operatorname{tr}\\!\\bigl(T_\\Phi^\\dagger T_\\Psi\\bigr)\\ge -1\\,?\n\\]",
+          "title": "Girling–Cîrstoiu–Jennings conjecture on the overlap of unital blocks of quantum channels",
+          "value": "The conjecture asks whether a dimension-independent lower bound of −1 can replace the dimension-dependent lower bound used to estimate the correlated unitarity of separable bipartite channels."
+        },
+        "zh": {
+          "statement": "设 \\(d\\ge 1\\)，\\(\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)\\) 为完全正且保迹的复线性映射。任选一组两条通道共用的 Hilbert–Schmidt 正交归一算符基 \\(X_0,\\ldots,X_{d^2-1}\\)，其中 \\(X_0=I_d/\\sqrt d\\)。对 \\(\\mathcal E\\in\\{\\Phi,\\Psi\\}\\)，令 \\(T_{\\mathcal E}\\) 为其 Liouville 表示在迹零算符子空间上的矩阵块，矩阵元为\n\\[\n(T_{\\mathcal E})_{ij}=\\operatorname{tr}\\!\\bigl(X_i^\\dagger\\mathcal E(X_j)\\bigr),\n\\qquad 1\\le i,j\\le d^2-1.\n\\]\n对任意这样的维数、两条通道和共用基，Hilbert–Schmidt 重叠是否满足\n\\[\n\\operatorname{Re}\\operatorname{tr}\\!\\bigl(T_\\Phi^\\dagger T_\\Psi\\bigr)\\ge -1\\,?\n\\]",
+          "title": "量子通道迹零块重叠的 Girling–Cîrstoiu–Jennings 猜想",
+          "value": "该猜想询问能否用与维数无关的下界 −1，改进估计可分双体通道的关联幺正性时使用的维数相关下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Girling",
+          "Cristina Cîrstoiu",
+          "David Jennings"
+        ],
+        "locator": "Appendix C.5, printed and PDF p. 21, the paragraph immediately after Lemma C.3 and Eq. (C12), beginning “We shall use this lemma”. See §II.C, p. 5, for the basis and Liouville block, and Eq. (C17), p. 22, for the overlap.",
+        "path": "README.md",
+        "prior_credit": "Girling, Cîrstoiu, and Jennings prove the lower bound −d in Lemma C.3 and the bound −1 in Lemma C.4 when at least one channel is unital or both are qubit channels. TrureTuring’s pinned declaration D5.S3.QuantumChannels.UnitalBlockOverlapRefutation.result refutes the universal conjecture using two qutrit channels with overlap −4/3.",
+        "revision": "4573b8ffe734fffef153e821629bb39c4312cfea",
+        "sha256": "02f767503f9470984f18fddb98fbad75ed5fbc952ee389eacad63764be58da45"
+      },
+      "state": "preparing",
+      "target_digest": "abce568ba784d2c4598deafa6fe98dbda9f7c058a063008078dc785c0bfa0b88"
+    }
+  }
 }

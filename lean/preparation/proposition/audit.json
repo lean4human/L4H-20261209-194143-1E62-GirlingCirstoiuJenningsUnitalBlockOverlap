@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive-square condition excludes dimension zero. Dimension one is included and has an empty traceless block.",
+      "clause": "common-positive-dimension",
+      "conclusion": "The conclusion is required in every dimension covered by 0 < d ^ 2, which is equivalent to d ≥ 1 for a natural number.",
+      "definitions": "MatrixMap d consists of complex-linear endomorphisms of complex square matrices with rows and columns indexed by Fin d.",
+      "dependencies": "The matrix and linear map definitions are supplied by Mathlib over the field of complex numbers.",
+      "hypotheses": "Both maps have the same input and output matrix algebra, and both channel assumptions follow the outer quantifiers.",
+      "nonvacuity": "Every positive dimension admits the identity channel and a Hilbert–Schmidt basis extending the normalized identity matrix.",
+      "quantifiers": "The theorem ranges over every positive natural dimension and every pair of matrix endomorphisms in that same dimension.",
+      "scope_and_credit": "Section II.C, p. 5, specifies endomorphisms of the operator space of a d-dimensional system for the conjecture on p. 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For ancilla dimension zero the composite matrix space has a unique zero element, so its positivity condition is automatic.",
+      "clause": "complete-positivity",
+      "conclusion": "The amplified output must be positive semidefinite for every allowed input, which is the complete-positivity part of IsCPTP.",
+      "definitions": "The amplification represents TensorProduct.map Φ LinearMap.id in the tensor product matrix-unit basis and reindexes row and column pairs to system–ancilla coordinates.",
+      "dependencies": "Mathlib supplies tensor products of bases, linear maps of tensor products, matrix reindexing and complex matrix positive semidefiniteness.",
+      "hypotheses": "Positive semidefiniteness is required of each input A to an amplified map. Both channels satisfy this implication independently.",
+      "nonvacuity": "The identity map amplifies to the identity on every composite matrix space and preserves every positive semidefinite input.",
+      "quantifiers": "Each channel must preserve positivity for every finite ancilla dimension and every positive semidefinite matrix on the composite system.",
+      "scope_and_credit": "Section II.C identifies the channels as CPTP after Eq. (21). Appendix C.5, Eq. (C11), uses the same channel tensor identity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the trace is the only matrix entry, so trace preservation makes the endomorphism the identity.",
+      "clause": "trace-preservation",
+      "conclusion": "The trace condition gives invariance of the traceless subspace and the first row of the Liouville matrix in Eq. (21).",
+      "definitions": "Trace preservation is equality of the sums of diagonal entries of the output and input complex matrices.",
+      "dependencies": "The target uses the trace operation on finite square matrices and applies it before and after a Mathlib linear map.",
+      "hypotheses": "The complex matrix input is arbitrary and includes density matrices, traceless operators and non-Hermitian matrices.",
+      "nonvacuity": "The identity channel preserves trace for every complex matrix in every positive dimension.",
+      "quantifiers": "The trace equality is universally quantified over the whole complex matrix algebra for each of the two channel predicates.",
+      "scope_and_credit": "Section II.C explains the trace-preserving channel condition in the discussion following Eq. (21).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity of d makes the normalization valid and the zero index available. For d equal to one the family has only the identity.",
+      "clause": "shared-normalized-basis",
+      "conclusion": "The normalization identifies the scalar direction and makes the remaining basis span the traceless summand.",
+      "definitions": "The first basis element is the identity matrix multiplied by the complex scalar obtained from the inverse positive real square root of d.",
+      "dependencies": "The normalized element uses Mathlib finite indices, real square root, scalar coercion and scalar multiplication of the identity matrix.",
+      "hypotheses": "The normalized first basis element is required together with the orthonormality of the full family indexed by Fin (d ^ 2).",
+      "nonvacuity": "The Hilbert–Schmidt norm of the identity is √d, so its normalization can be extended to an orthonormal basis.",
+      "quantifiers": "The same family X is universally quantified once and reused for the block of each channel and their overlap.",
+      "scope_and_credit": "Section II.C, p. 5, gives the first basis element. Appendix C.5, p. 22, explicitly expands the overlap in the same basis for both channels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d equal to one, the Gram identity has one diagonal entry and the positive-index traceless basis is empty.",
+      "clause": "hilbert-schmidt-orthonormality",
+      "conclusion": "An orthonormal family of d² matrices is a basis because it is linearly independent and has the full complex dimension of the matrix space.",
+      "definitions": "The inner product takes the trace of the first matrix’s adjoint times the second matrix, so the first slot is conjugate-linear.",
+      "dependencies": "The encoding uses Mathlib matrix conjugate transpose, multiplication and trace and a decidable index equality.",
+      "hypotheses": "The Gram matrix is the identity, and pairing the normalized identity against any positive-index element gives zero trace for that element.",
+      "nonvacuity": "An orthonormal completion of the normalized identity realizes the Gram condition for each positive dimension.",
+      "quantifiers": "The Gram condition ranges independently over all basis indices μ and ν, including the normalized identity index.",
+      "scope_and_credit": "The Hilbert–Schmidt pairing and tracelessness of the positive-index operators are both explicit in §II.C on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry function is defined at all indices and the overlap omits indices equal to zero. The dimension-one block therefore has no entries.",
+      "clause": "liouville-traceless-block",
+      "conclusion": "These entries give the lower-right block of Eq. (21), with output coordinates as rows and input coordinates as columns.",
+      "definitions": "The row coordinate is obtained by pairing Xᵢ with the image of the input basis operator Xⱼ under the chosen channel.",
+      "dependencies": "The block entry uses the same adjoint, multiplication and trace as the Gram pairing. The overlap restricts both finite indices to their nonzero values.",
+      "hypotheses": "The maps preserve trace, so their images of traceless inputs belong to the traceless space spanned by the positive-index basis.",
+      "nonvacuity": "For any dimension at least two the identity channel gives identity entries on the nonempty traceless block.",
+      "quantifiers": "For either channel the block uses every pair of row and column indices ranging from 1 through d²−1.",
+      "scope_and_credit": "Section II.C, Eqs. (18), (20) and (21), gives the Liouville matrix and identifies the lower-right block T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms with a zero index are zero, so dimension one gives an overlap of zero and the conjectured comparison holds in that dimension.",
+      "clause": "overlap-and-invariance",
+      "conclusion": "The overlap is real in a Hermitian basis. Common unitary similarity preserves the trace of the adjoint product, so the real-part formulation retains the paper’s comparison for every shared basis.",
+      "definitions": "The conjugate of the Φ block entry is multiplied by the matching Ψ entry, which expands the trace of the adjoint product in Eq. (C17).",
+      "dependencies": "The finite sums and conjugation are Mathlib operations. The correspondence with the basis-independent overlap uses cyclicity of the matrix trace.",
+      "hypotheses": "Completely positive maps preserve Hermitian operators. A common orthonormal change of basis fixing the identity acts by a unitary on the traceless subspace.",
+      "nonvacuity": "Hermitian orthonormal bases with the required first element exist, and the identity channel pair gives overlap d²−1 in each such basis.",
+      "quantifiers": "For a fixed dimension, channel pair and shared basis, the overlap sums the products over every positive row and positive column index.",
+      "scope_and_credit": "Appendix C.5, p. 22, Eq. (C17), defines the unnormalized overlap by the trace of the adjoint product and uses a common basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives −1 ≤ 0. Lemma C.4 in the paper gives the bound if either channel is unital or if both channels have dimension two.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The frozen proposition is the affirmative lower bound −1 ≤ real overlap. The pinned result refutes this universal proposition.",
+      "definitions": "Lean compares the real part of the unnormalized Hilbert–Schmidt overlap with the real constant −1.",
+      "dependencies": "The target uses Mathlib real order after taking the complex real part. The candidate proof separately cites the pinned TrureTuring declaration.",
+      "hypotheses": "The antecedents are both CPTP predicates and the shared basis predicate with the normalized matrix identity in the first position.",
+      "nonvacuity": "The identity-channel pairs satisfy the antecedents in every positive dimension. The pinned qutrit pair also satisfies them and has overlap −4/3.",
+      "quantifiers": "The lower bound is asserted universally for every positive finite dimension, each pair of channels of that dimension, and each admissible common basis.",
+      "scope_and_credit": "Girling, Cîrstoiu and Jennings pose the universal claim in Appendix C.5 on p. 21. The pinned TrureTuring result supplies its subsequent formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fe5114f6187e78d7f93d33f0c3b130c583f82e740376f1212887fc466b7ef88",
+  "repository": "lean4human/L4H-20261209-194143-1E62-GirlingCirstoiuJenningsUnitalBlockOverlap",
+  "reviewer_operation": "site-review-lDzzmevOalbEyTOitu8fBipm90LCiNEF8BDZ-9k6u-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and the decoded bilingual publication specify the common positive dimension, two complex-linear CPTP maps, the shared normalized-identity basis, both positive-index restrictions in the Liouville block, and the universal proposed lower inequality. Each audited source clause is a literal README substring with an exact Target.lean fragment. The real overlap agrees with Eq. (C17) through Hermitian bases and common basis invariance. Appendix C.5 poses the universal conjecture after Lemma C.3 and gives the restricted result in Lemma C.4. The pinned later TrureTuring declaration refutes the universal proposition.",
+  "source_digest": "02f767503f9470984f18fddb98fbad75ed5fbc952ee389eacad63764be58da45",
+  "target_id": "proposition"
+}

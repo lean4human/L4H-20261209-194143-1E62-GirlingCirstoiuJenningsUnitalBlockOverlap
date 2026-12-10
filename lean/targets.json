@@ -24,6 +24,30 @@
           "value": "该猜想询问能否用与维数无关的下界 −1，改进估计可分双体通道的关联幺正性时使用的维数相关下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is excluded. In dimension one both restricted blocks are empty and the overlap is zero. The ancilla of dimension zero gives the tautological positivity condition on the unique zero matrix.",
+        "correspondence": {
+          "conclusion": "The target places −1 below the real part of the unnormalized Hilbert–Schmidt overlap, as proposed in the paper.",
+          "correspondence": "The d² orthonormal matrices form a basis by the dimension of the matrix space. Both nonzero-index conditions select the traceless block. Hermitian bases give a real overlap, and a common unitary change of traceless basis preserves the trace of the adjoint product.",
+          "definitions": "Section II.C, p. 5, Eqs. (18), (20) and (21) define the normalized-identity basis and Liouville decomposition. Appendix C.5, p. 22, Eq. (C17) defines the block overlap by the trace of the adjoint product.",
+          "hypotheses": "Both channels are complex-linear CPTP endomorphisms of the same positive-dimensional matrix algebra and use a single Hilbert–Schmidt orthonormal basis with normalized identity first.",
+          "reviewer": "site-review-lDzzmevOalbEyTOitu8fBipm90LCiNEF8BDZ-9k6u-4",
+          "scope": "The target covers the universal conjecture after Lemma C.3. Lemma C.4 settles the cases with a unital channel or two qubit channels. The separate qutrit separable-channel bound is raised after Eq. (30) on p. 7.",
+          "source_statement": "Appendix C.5, p. 21, after Lemma C.3 and Eq. (C12), conjectures that the overlap is at least −1 for any pair of quantum channels of the common dimension."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the amplification, CPTP predicate, normalized basis, block entries and overlap in the same file. The proposed solution cites TrureTuring at its complete pinned commit.",
+        "domains": "The system dimension is a natural number with positive square. Both maps act on complex matrices indexed by Fin d. Complete positivity ranges over all finite matrix ancillas.",
+        "evidence": {
+          "audit_sha256": "0a79a89c70aaf9d440aacc55ef2f959189d156c6f9a78f983c8928dece53266f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fe5114f6187e78d7f93d33f0c3b130c583f82e740376f1212887fc466b7ef88"
+        },
+        "nonvacuity": "Identity channels and an orthonormal completion of the normalized identity satisfy the hypotheses in each positive dimension. The upstream qutrit witness satisfies the hypotheses in dimension three.",
+        "preparer": "site-publication-4573b8ffe734fffef153e821629bb39c4312cfea",
+        "reviewer": "site-review-lDzzmevOalbEyTOitu8fBipm90LCiNEF8BDZ-9k6u-4",
+        "source_sha256": "02f767503f9470984f18fddb98fbad75ed5fbc952ee389eacad63764be58da45",
+        "target_digest": "abce568ba784d2c4598deafa6fe98dbda9f7c058a063008078dc785c0bfa0b88"
+      },
       "source": {
         "authors": [
           "Matthew Girling",
@@ -36,7 +60,7 @@
         "revision": "4573b8ffe734fffef153e821629bb39c4312cfea",
         "sha256": "02f767503f9470984f18fddb98fbad75ed5fbc952ee389eacad63764be58da45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "abce568ba784d2c4598deafa6fe98dbda9f7c058a063008078dc785c0bfa0b88"
     }
   }
